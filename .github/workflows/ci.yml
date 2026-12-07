@@ -38,9 +38,37 @@ jobs:
       - name: Compilar las traducciones
         run: sh i18n-compile.sh
 
-      # Algunas pruebas crean widgets de GTK, que necesitan una pantalla
+      # Algunas pruebas crean widgets de GTK, que necesitan una pantalla. Las de la interfaz completa
+      # (tests/test_gui.py) corren en su propio job, con el Python del sistema.
       - name: pytest
-        run: xvfb-run -a .venv/bin/pytest -q -rs
+        run: xvfb-run -a .venv/bin/pytest -q -rs --ignore=tests/test_gui.py
+
+  gui:
+    name: Pruebas de la interfaz
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      # Con el Python del sistema, que es el que ve el PyGObject de apt (el de setup-python no)
+      - name: GTK 4, servidor X virtual y bus D-Bus
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-gi python3-gi-cairo gir1.2-gtk-4.0 gir1.2-vte-3.91 \
+            gir1.2-shumate-1.0 python3-keyring python3-pytest gettext xvfb xauth dbus-daemon \
+            adwaita-icon-theme
+
+      - name: Compilar las traducciones
+        run: sh i18n-compile.sh
+
+      # Las pruebas se aíslan de la red con un espacio de nombres sin privilegios, que Ubuntu 24.04
+      # restringe por AppArmor
+      - name: Permitir espacios de nombres sin privilegios
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: pytest (interfaz)
+        env:
+          GREPLEO_REQUIRE_GUI: "1"   # aquí, que falte algo es un fallo, no una omisión
+        run: /usr/bin/python3 -m pytest -q -rs tests/test_gui.py
 
   deb:
     name: Paquete .deb y lintian
