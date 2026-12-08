@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-08
+
 ### Añadido
 - **Pruebas automáticas de la interfaz** (`tests/test_gui.py` y `tests/gui/`, incidencia #5): lanzan la ventana real en otro proceso aislado (sin red, con `xvfb-run`, un bus D-Bus sin servicios y HOME/XDG temporales) y cubren el arranque, Preferencias, «Acerca de», la búsqueda con Apify sustituido, el cambio de estado de una oferta, la exportación y el borrado de perfiles. Una excepción no capturada o un error registrado hacen fallar la prueba. Nueva función `create_application()` para construir la aplicación sin ejecutarla.
 - Job *Pruebas de la interfaz* en la CI (con el Python del sistema); el CD depende de él.

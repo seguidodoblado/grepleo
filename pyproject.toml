@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "grepleo"
-version = "0.1.0"
+version = "0.1.1"
 description = "Búsqueda de empleo con evaluación de criterios (InfoJobs, Indeed, LinkedIn, Tecnoempleo y Michael Page)"
 readme = "README.md"
 license = "PolyForm-Noncommercial-1.0.0"
