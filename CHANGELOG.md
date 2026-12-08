@@ -12,6 +12,10 @@
 - **CONTRIBUTING (ES/EN):** quien contribuye, además de ofrecer su aportación bajo PolyForm Noncommercial, concede al autor una licencia perpetua e irrevocable para usarla también con fines comerciales y bajo otras licencias, y conserva su autoría.
 - **Documentos en doble idioma:** `CONTRIBUTING`, `PRIVACY`, `README`, `SECURITY` y `SUPPORT` pasan a ser un único fichero con español e inglés (como `CODE_OF_CONDUCT.md`) y desaparecen sus versiones `.en.md`. En el README, el logotipo y los badges van una sola vez.
 
+### Corregido
+- **Las tildes quedaban flotando en los campos de texto** (#4): con IBus 1.5.29 (Ubuntu 24.04) y GTK 4 la tecla muerta no se confirmaba y se perdía junto con la última letra. Si la sesión tiene `GTK_IM_MODULE=ibus`, la aplicación usa el método de entrada integrado de GTK (`simple`); tildes, ñ, Compose y el cambio de distribución siguen funcionando, pero dentro de Grepleo no se pueden usar los motores de IBus (japonés, chino, coreano…).
+
+
 ## [0.1.0] - 2026-11-05
 
 ### Cambiado
