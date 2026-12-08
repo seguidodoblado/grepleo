@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Añadido
+- **Pruebas automáticas de la interfaz** (`tests/test_gui.py` y `tests/gui/`, incidencia #5): lanzan la ventana real en otro proceso aislado (sin red, con `xvfb-run`, un bus D-Bus sin servicios y HOME/XDG temporales) y cubren el arranque, Preferencias, «Acerca de», la búsqueda con Apify sustituido, el cambio de estado de una oferta, la exportación y el borrado de perfiles. Una excepción no capturada o un error registrado hacen fallar la prueba. Nueva función `create_application()` para construir la aplicación sin ejecutarla.
+- Job *Pruebas de la interfaz* en la CI (con el Python del sistema); el CD depende de él.
+
 ### Cambiado
 - El logotipo (`grepleo.svg`) pasa de la raíz del repositorio a `src/grepleo/assets/`, como en Bloguero y GnoMilestone: cambian las rutas del README, de `build-deb.sh` y de `pyproject.toml` (`package-data`). El «Acerca de» lo encuentra también al ejecutar desde el código fuente sin depender de la raíz.
 - **CONTRIBUTING (ES/EN):** quien contribuye, además de ofrecer su aportación bajo PolyForm Noncommercial, concede al autor una licencia perpetua e irrevocable para usarla también con fines comerciales y bajo otras licencias, y conserva su autoría.

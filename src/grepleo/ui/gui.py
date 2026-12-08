@@ -1340,7 +1340,8 @@ class MainWindow(Gtk.ApplicationWindow):
         about.present()
 
 
-def run_gui() -> None:
+def create_application() -> Gtk.Application:
+    """Construye la aplicación sin ejecutarla (las pruebas de interfaz la registran y la activan por su cuenta)."""
     class App(Gtk.Application):
         def do_activate(self):
             windows = self.get_windows()
@@ -1356,5 +1357,9 @@ def run_gui() -> None:
             install_css()
             MainWindow(self, Store()).present()
 
-    App(application_id="io.github.seguidodoblado.Grepleo").run(None)
+    return App(application_id="io.github.seguidodoblado.Grepleo")
+
+
+def run_gui() -> None:
+    create_application().run(None)
 
