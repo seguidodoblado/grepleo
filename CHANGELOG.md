@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Corregido
+- **El filtro «Candidatas» seguía mostrando las ofertas ya postuladas** (#9): molestaban al buscar nuevas ofertas potenciales. Ahora, como las descartadas, quedan fuera y solo se ven en «Postuladas» o «Todas».
+
 ## [0.1.1] - 2026-12-08
 
 ### Añadido

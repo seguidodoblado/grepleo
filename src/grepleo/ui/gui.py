@@ -988,7 +988,7 @@ class MainWindow(Gtk.ApplicationWindow):
         if state == "notes":
             return job.has_tracking
         if state == "active":
-            return job.state is not JobState.DISCARDED
+            return job.state not in (JobState.APPLIED, JobState.DISCARDED)
         return state == "all" or job.state.value == state
 
     def _update_counter(self) -> None:
