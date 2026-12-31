@@ -202,6 +202,19 @@ def test_marking_an_offer_as_favorite_is_saved(open_window):
     assert list(states.values()).count(JobState.FAVORITE) == 1
 
 
+def test_applying_to_an_offer_hides_it_from_candidates(open_window):
+    window = open_window()
+    search(window)
+    pump(lambda: window.selection.get_n_items() == 2, what="la lista")
+    window.selection.set_selected(0)
+    settle()
+    click(window, "Postulada")
+    settle()
+    assert window.selection.get_n_items() == 1
+    states = {job.title: job.state for job in stored()}
+    assert list(states.values()).count(JobState.APPLIED) == 1
+
+
 def test_export_csv_writes_the_visible_offers(open_window, monkeypatch, tmp_path):
     target = tmp_path / "ofertas.csv"
     monkeypatch.setattr(Gtk.FileDialog, "save",
